@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${titulo}">Cadastro - Caféina Club</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link th:href="@{/css/cafeina-style.css}" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" th:href="@{/}">
+                <img th:src="@{/img/logotipo.png}" alt="Caféina Club" style="height: 60px;" class="me-2">
+            </a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" th:href="@{/}">HOME</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/assinatura}">ASSINATURA</a></li>
+                    <li class="nav-item"><a class="nav-link active" th:href="@{/cadastro}">CADASTRO</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/contato}">CONTATO</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-white d-flex align-items-center" style="background: url('/img/grao1.jpg') center/cover no-repeat; height: 300px;">
+        <div class="container">
+            <div class="row justify-content-center text-center">
+                <div class="col-lg-8">
+                    <h1 class="display-5 fw-bold mb-4" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.7), -1px -1px 2px rgba(0,0,0,0.7), 1px -1px 2px rgba(0,0,0,0.7), -1px 1px 2px rgba(0,0,0,0.7);">
+                        CADASTRO
+                    </h1>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cadastro Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <!-- Alertas -->
+                    <div th:if="${sucesso}" class="alert alert-success alert-dismissible fade show" role="alert">
+                        <span th:text="${sucesso}"></span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                    
+                    <div th:if="${erro}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <span th:text="${erro}"></span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-body p-4">
+                            <h2 class="card-title text-center mb-4">Complete seu Cadastro</h2>
+                            
+                            <form th:action="@{/clientes/salvar}" method="post" th:object="${cliente}" id="cadastroForm">
+                                <!-- Nome -->
+                                <div class="mb-3">
+                                    <label for="nome" class="form-label">Nome Completo *</label>
+                                    <input type="text" class="form-control" id="nome" th:field="*{nome}" 
+                                           required minlength="2" maxlength="100"
+                                           placeholder="Digite seu nome completo">
+                                    <div class="invalid-feedback">Por favor, digite seu nome completo (2-100 caracteres).</div>
+                                </div>
+                                
+                                <!-- Telefone -->
+                                <div class="mb-3">
+                                    <label for="telefone" class="form-label">Telefone *</label>
+                                    <input type="tel" class="form-control" id="telefone" th:field="*{telefone}"
+                                           required pattern="^\([1-9]{2}\) (?:[2-8]|9[1-9])[0-9]{3}-[0-9]{4}$"
+                                           placeholder="(83) 99999-9999">
+                                    <div class="invalid-feedback">Digite um telefone válido no formato (XX) XXXXX-XXXX.</div>
+                                </div>
+                                
+                                <!-- Email -->
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">E-mail *</label>
+                                    <input type="email" class="form-control" id="email" th:field="*{email}"
+                                           required placeholder="seu@email.com">
+                                    <div class="invalid-feedback">Digite um e-mail válido.</div>
+                                </div>
+                                
+                                <!-- Endereço -->
+                                <div class="mb-3">
+                                    <label for="endereco" class="form-label">Endereço Completo *</label>
+                                    <textarea class="form-control" id="endereco" th:field="*{endereco}" 
+                                              rows="3" required maxlength="200"
+                                              placeholder="Rua, número, bairro, cidade - Estado"></textarea>
+                                    <div class="invalid-feedback">Por favor, digite seu endereço completo.</div>
+                                </div>
+                                
+                                <!-- Forma de Pagamento -->
+                                <div class="mb-4">
+                                    <label class="form-label">Forma de Pagamento *</label>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" th:field="*{formaPagamento}" 
+                                               id="cartao" th:value="'Cartão de Crédito'" checked>
+                                        <label class="form-check-label" for="cartao">Cartão de Crédito</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" th:field="*{formaPagamento}" 
+                                               id="pix" th:value="'PIX'">
+                                        <label class="form-check-label" for="pix">PIX</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" th:field="*{formaPagamento}" 
+                                               id="boleto" th:value="'Boleto Bancário'">
+                                        <label class="form-check-label" for="boleto">Boleto Bancário</label>
+                                    </div>
+                                </div>
+                                
+                                <!-- Plano de Assinatura -->
+                                <div class="mb-4">
+                                    <label for="planoAssinatura" class="form-label">Plano de Assinatura (Opcional)</label>
+                                    <select class="form-select" id="planoAssinatura" th:field="*{planoAssinatura}">
+                                        <option value="">Selecione um plano...</option>
+                                        <option th:each="plano : ${planos}" 
+                                                th:value="${plano.tipoPlano}"
+                                                th:text="${plano.tipoPlano + ' - R$ ' + plano.valorMensal}">
+                                        </option>
+                                    </select>
+                                </div>
+                                
+                                <!-- Termos -->
+                                <div class="mb-4 form-check">
+                                    <input type="checkbox" class="form-check-input" id="termos" required>
+                                    <label class="form-check-label" for="termos">
+                                        Aceito os <a href="#" data-bs-toggle="modal" data-bs-target="#termosModal">termos e condições</a>
+                                    </label>
+                                    <div class="invalid-feedback">Você deve aceitar os termos e condições.</div>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary w-100 py-2">Finalizar Cadastro</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Termos -->
+    <div class="modal fade" id="termosModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Termos e Condições</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Termos e condições do Caféina Club...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script th:src="@{/js/validation.js}"></script>
+    
+    <script>
+        // Validação em tempo real
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('cadastroForm');
+            const inputs = form.querySelectorAll('input, select, textarea');
+            
+            inputs.forEach(input => {
+                input.addEventListener('blur', function() {
+                    this.classList.toggle('is-invalid', !this.checkValidity());
+                });
+                
+                input.addEventListener('input', function() {
+                    if (this.checkValidity()) {
+                        this.classList.remove('is-invalid');
+                    }
+                });
+            });
+            
+            // Validação de email único
+            const emailInput = document.getElementById('email');
+            emailInput.addEventListener('blur', function() {
+                if (this.value) {
+                    fetch('/clientes/verificar-email?email=' + this.value)
+                        .then(response => response.text())
+                        .then(data => {
+                            if (data === 'EXISTE') {
+                                this.setCustomValidity('Este email já está cadastrado');
+                                this.classList.add('is-invalid');
+                            } else {
+                                this.setCustomValidity('');
+                                this.classList.remove('is-invalid');
+                            }
+                        });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

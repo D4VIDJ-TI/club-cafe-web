@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${titulo}">Planos de Assinatura - Caféina Club</title>
+    <!-- Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link th:href="@{/css/cafeina-style.css}" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" th:href="@{/}">
+                <img th:src="@{/img/logotipo.png}" alt="Caféina Club" style="height: 70px;" class="me-2">
+            </a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" th:href="@{/}">HOME</a></li>
+                    <li class="nav-item"><a class="nav-link active" th:href="@{/assinatura}">ASSINATURA</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/cadastro}">CADASTRO</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/contato}">CONTATO</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-white d-flex align-items-center" 
+             th:style="'background: url(/img/grao1.jpg) center/cover no-repeat; height: 400px;'">
+        <div class="container">
+            <div class="row justify-content-center text-center">
+                <div class="col-lg-8">
+                    <h1 class="display-5 fw-bold mb-4" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.7), -1px -1px 2px rgba(0,0,0,0.7), 1px -1px 2px rgba(0,0,0,0.7), -1px 1px 2px rgba(0,0,0,0.7);">
+                        PLANEJE SEUS MOMENTOS COM NOSSOS PLANOS SUPER CAFEINADOS E EXCLUSIVOS PARA VOCÊ.
+                    </h1>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Planos Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row justify-content-center mb-5">
+                <div class="col-lg-8 text-center">
+                    <h2 class="section-title mb-4">PLANOS</h2>
+                    <p class="lead">Tomar café, ver planos e comprar grãos.<br>Não necessariamente nesta ordem</p>
+                    <p class="mt-4">Calma que tem preço bom. Qualquer um é sempre uma boa escolha e aqui você quem manda, inclusive pode levar qualquer um dos nossos pacotes pelos seus valores unitários. Mas vai por mim, no plano sai bem mais em conta!!!</p>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <!-- Planos Dinâmicos -->
+                <div th:each="plano : ${planos}" class="col-md-6">
+                    <div class="card pricing-card">
+                        <div class="card-header py-3" th:classappend="${plano.tipoPlano == 'STANDARD'} ? 'bg-primary' : 'bg-success'">
+                            <span th:text="${plano.tipoPlano}">PLANO</span>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="price" th:text="'R$ ' + ${#numbers.formatDecimal(plano.valorMensal, 1, 2)}">R$ 0,00</h3>
+                            <p class="price-period">por mês</p>
+                            <div th:utext="${plano.beneficios}" class="my-4">
+                                <!-- Benefícios serão renderizados aqui -->
+                            </div>
+                            <a th:href="@{/cadastro(plano=${plano.tipoPlano})}" 
+                               class="btn w-100" 
+                               th:classappend="${plano.tipoPlano == 'STANDARD'} ? 'btn-primary' : 'btn-success'">
+                                Assinar Plano
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Produtos Avulsos -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row justify-content-center mb-4">
+                <div class="col-lg-8 text-center">
+                    <h3 class="mb-4">Ou compre avulso</h3>
+                </div>
+            </div>
+            <div class="row g-4">
+                <!-- Clássico -->
+                <div class="col-md-4">
+                    <div class="card text-center h-100">
+                        <div class="card-body d-flex flex-column">
+                            <div class="mb-3">
+                                <img th:src="@{/img/Classico.jpg}" alt="Café Clássico" class="img-fluid rounded" style="max-height: 150px; object-fit: cover;">
+                            </div>
+                            <h4 class="card-title">CLÁSSICO</h4>
+                            <h3 class="price">R$ 45</h3>
+                            <p class="card-text flex-grow-1">250g do café clássico</p>
+                            <a th:href="@{/cadastro(produto='classico')}" class="btn btn-outline-primary mt-auto">Comprar</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Exótico -->
+                <div class="col-md-4">
+                    <div class="card text-center h-100">
+                        <div class="card-body d-flex flex-column">
+                            <div class="mb-3">
+                                <img th:src="@{/img/Exotico.jpg}" alt="Café Exótico" class="img-fluid rounded" style="max-height: 150px; object-fit: cover;">
+                            </div>
+                            <h4 class="card-title">EXÓTICO</h4>
+                            <h3 class="price">R$ 60</h3>
+                            <p class="card-text flex-grow-1">250g do café exótico</p>
+                            <a th:href="@{/cadastro(produto='exotico')}" class="btn btn-outline-success mt-auto">Comprar</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Microlote -->
+                <div class="col-md-4">
+                    <div class="card text-center h-100">
+                        <div class="card-body d-flex flex-column">
+                            <div class="mb-3">
+                                <img th:src="@{/img/Microlote.jpg}" alt="Café Microlote" class="img-fluid rounded" style="max-height: 150px; object-fit: cover;">
+                            </div>
+                            <h4 class="card-title">MICROLOTE</h4>
+                            <h3 class="price">R$ 95</h3>
+                            <p class="card-text flex-grow-1">250g do café microlote</p>
+                            <a th:href="@{/cadastro(produto='microlote')}" class="btn btn-outline-warning mt-auto">Comprar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Seleção de Café Avulso -->
+            <div class="row mt-5">
+                <div class="col-lg-8 mx-auto">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <h4 class="card-title mb-4">SELECIONE SEU PREFERIDO (250g)</h4>
+                            <p class="card-text mb-4">Depois de selecionado o que você deseja, é só clicar no botão de finalizar que passaremos pela última etapa do cadastro</p>
+                            
+                            <form th:action="@{/cadastro/avulso}" method="get" class="mb-4">
+                                <div class="d-flex justify-content-center gap-3 mb-4 flex-wrap">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="tipoCafe" id="classico" value="classico" checked>
+                                        <label class="form-check-label" for="classico">Clássico - R$ 45</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="tipoCafe" id="exotico" value="exotico">
+                                        <label class="form-check-label" for="exotico">Exótico - R$ 60</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="tipoCafe" id="microlote" value="microlote">
+                                        <label class="form-check-label" for="microlote">Microlote - R$ 95</label>
+                                    </div>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary">Finalizar Compra</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h3><i class="fas fa-coffee me-2"></i>CAFEÍNA CLUB</h3>
+                    <p class="mt-3">Leve a experiência do café especial para sua casa todos os meses.</p>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h4>Contato</h4>
+                    <p class="footer-contact">
+                        <i class="fas fa-phone me-2"></i> (83) 9999-999999<br>
+                        <i class="fab fa-instagram me-2"></i> @Cafeinaclub<br>
+                        <i class="fab fa-whatsapp me-2"></i> (83) 98235-8537
+                    </p>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h4>Redes Sociais</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center">
+                <p>&copy; 2024 Caféina Club. Todos os direitos reservados.</p>
+                <div class="footer-links">
+                    <a href="#">Política de Privacidade</a>
+                    <a href="#">Termos de Serviço</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script th:src="@{/js/plans.js}"></script>
+</body>
+</html>

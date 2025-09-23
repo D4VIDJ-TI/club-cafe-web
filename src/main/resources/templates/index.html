@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${titulo}">Caféina Club - Clube de Assinatura de Cafés</title>
+    <!-- Bootstrap via CDN (mais simples para início) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS Customizado -->
+    <link th:href="@{/css/cafeina-style.css}" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" th:href="@{/}">
+                <img th:src="@{/img/logotipo.png}" alt="Caféina Club" style="height: 70px;" class="me-2">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" th:href="@{/}">HOME</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/assinatura}">ASSINATURA</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/cadastro}">CADASTRO</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/contato}">CONTATO</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">Diversidade de cafés na palma de sua mão</h1>
+                    <p class="lead mb-4">Assine e disfrute de ofertas que são tão especiais quanto nosso grão. Venha conhecer o verdadeiro café brasileiro das mais variadas regiões.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#variedades" class="btn btn-primary">Mais</a>
+                        <a th:href="@{/assinatura}" class="btn btn-outline-primary">Quero participar</a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img th:src="@{/img/Fruto.jpg}" alt="Imagem do Café" class="img-fluid rounded shadow">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Variedades Section -->
+    <section id="variedades" class="py-5">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="section-title mb-4">+ CLUB + CAFÉ + CAFEÍNA</h2>
+                    <p class="lead">Descubra a diversidade de sabores que preparamos para você</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Card Clássico -->
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <img th:src="@{/img/Classico.jpg}" class="card-img-top card-img-fixed" alt="Imagem Clássico">
+                        <div class="card-body text-center">
+                            <i class="fas fa-mug-hot fa-2x mb-3 text-primary"></i>
+                            <h3 class="card-title">CLÁSSICO</h3>
+                            <p class="card-text">A tradição do café em sua forma mais pura e acolhedora. Notas suaves de chocolate e um final irresistível. Perfeito para começar o dia com o pé direito.</p>
+                            <a th:href="@{/assinatura}" class="btn btn-outline-primary">Saiba mais</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Exótico -->
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <img th:src="@{/img/Exotico.jpg}" class="card-img-top card-img-fixed" alt="Imagem Exótico">
+                        <div class="card-body text-center">
+                            <i class="fas fa-globe-americas fa-2x mb-3 text-success"></i>
+                            <h3 class="card-title">EXÓTICO</h3>
+                            <p class="card-text">Desperte os sentidos com notas tropicais e aromas únicos. Um café ousado para paladares que buscam o extraordinário. Ideal para os verdadeiros exploradores do café.</p>
+                            <a th:href="@{/assinatura}" class="btn btn-outline-success">Saiba mais</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Microlote -->
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <img th:src="@{/img/Microlote.jpg}" class="card-img-top card-img-fixed" alt="Imagem Microlote">
+                        <div class="card-body text-center">
+                            <i class="fas fa-gem fa-2x mb-3 text-warning"></i>
+                            <h3 class="card-title">MICROLOTE</h3>
+                            <p class="card-text">A arte do café em sua forma mais rara e refinada. Notas complexas e exclusivas para os apreciadores mais exigentes. Uma experiência premium e inesquecível.</p>
+                            <a th:href="@{/assinatura}" class="btn btn-outline-warning">Saiba mais</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comentarios com Café -->
+    <section class="comentarios-section py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">COMENTÁRIOS COM CAFÉ</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card testimonial-card">
+                        <div class="card-body">
+                            <p class="card-text">"Os melhores cafés recomendo sempre a todos os conhecidos. depois de passar o dia no banheiro, tomo café"</p>
+                            <div class="mt-3">
+                                <h5 class="testimonial-author">Jonatas</h5>
+                                <p class="testimonial-handle">@Chuazenilton</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card testimonial-card">
+                        <div class="card-body">
+                            <p class="card-text">"Adoro esse clube, mais do que ficar conversando com minhas amigas e sabe o que combina com fofocas? CAFEEEEE"</p>
+                            <div class="mt-3">
+                                <h5 class="testimonial-author">Andressa Limão</h5>
+                                <p class="testimonial-handle">@Desacamargo</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card testimonial-card">
+                        <div class="card-body">
+                            <p class="card-text">"Rapaz se eu pudesse trabalhar ai tomando café e lançando comandas, eu faria sem pensar"</p>
+                            <div class="mt-3">
+                                <h5 class="testimonial-author">Adriel Distrito</h5>
+                                <p class="testimonial-handle">@AdrielDF</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-8 mx-auto text-center">
+                    <div class="d-flex flex-column flex-md-row justify-content-center gap-4">
+                        <a th:href="@{/assinatura}" class="btn btn-outline-primary btn-lg">AVULSO</a>
+                        <a th:href="@{/cadastro}" class="btn btn-primary btn-lg">ASSINATURA</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h3><i class="fas fa-coffee me-2"></i>CAFEÍNA CLUB</h3>
+                    <p class="mt-3">Leve a experiência do café especial para sua casa todos os meses.</p>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h4>Contato</h4>
+                    <p class="footer-contact">
+                        <i class="fas fa-phone me-2"></i> (83) 9999-999999<br>
+                        <i class="fab fa-instagram me-2"></i> @Cafeinaclub<br>
+                        <i class="fab fa-whatsapp me-2"></i> (83) 98235-8537
+                    </p>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h4>Redes Sociais</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center">
+                <p>&copy; 2024 Caféina Club. Todos os direitos reservados.</p>
+                <div class="footer-links">
+                    <a href="#">Política de Privacidade</a>
+                    <a href="#">Termos de Serviço</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- JavaScript Customizado -->
+    <script th:src="@{/js/validation.js}"></script>
+    <script th:src="@{/js/hero.js}"></script>
+</body>
+</html>

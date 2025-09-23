@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${titulo}">Sobre Nós - Caféina Club</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link th:href="@{/css/cafeina-style.css}" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" th:href="@{/}">
+                <img th:src="@{/img/logotipo.png}" alt="Caféina Club" style="height: 60px;" class="me-2">
+            </a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" th:href="@{/}">HOME</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/assinatura}">ASSINATURA</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/cadastro}">CADASTRO</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/contato}">CONTATO</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Conteúdo -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card shadow">
+                        <div class="card-body p-5">
+                            <h1 class="text-center mb-4">Sobre o Caféina Club</h1>
+                            
+                            <p class="lead">Bem-vindo ao Caféina Club, sua porta de entrada para o mundo dos cafés especiais!</p>
+                            
+                            <h3>Nossa Missão</h3>
+                            <p>Levar até você a experiência única dos melhores cafés brasileiros, diretamente das fazendas para sua casa.</p>
+                            
+                            <h3>Nossa História</h3>
+                            <p>Fundado em 2024, o Caféina Club nasceu da paixão por café e do desejo de compartilhar sabores extraordinários com apreciadores em todo o país.</p>
+                            
+                            <h3>O Que Oferecemos</h3>
+                            <ul>
+                                <li>Cafés especiais selecionados</li>
+                                <li>Planos de assinatura flexíveis</li>
+                                <li>Entregas mensais na sua casa</li>
+                                <li>Orientação de especialistas</li>
+                            </ul>
+                            
+                            <div class="text-center mt-4">
+                                <a th:href="@{/assinatura}" class="btn btn-primary me-2">Conhecer Planos</a>
+                                <a th:href="@{/contato}" class="btn btn-outline-primary">Fale Conosco</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer mt-5">
+        <div class="container">
+            <div class="text-center">
+                <p>&copy; 2024 Caféina Club. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

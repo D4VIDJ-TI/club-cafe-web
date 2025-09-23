@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${titulo}">Contato - Caféina Club</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link th:href="@{/css/cafeina-style.css}" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" th:href="@{/}">
+                <img th:src="@{/img/logotipo.png}" alt="Caféina Club" style="height: 60px;" class="me-2">
+            </a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" th:href="@{/}">HOME</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/assinatura}">ASSINATURA</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/cadastro}">CADASTRO</a></li>
+                    <li class="nav-item"><a class="nav-link active" th:href="@{/contato}">CONTATO</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-white d-flex align-items-center" style="background: url('/img/grao1.jpg') center/cover no-repeat; height: 300px;">
+        <div class="container">
+            <div class="row justify-content-center text-center">
+                <div class="col-lg-8">
+                    <h1 class="display-5 fw-bold mb-4" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.7), -1px -1px 2px rgba(0,0,0,0.7), 1px -1px 2px rgba(0,0,0,0.7), -1px 1px 2px rgba(0,0,0,0.7);">
+                        ENTRE EM CONTATO
+                    </h1>
+                    <p class="lead" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.7), -1px -1px 2px rgba(0,0,0,0.7), 1px -1px 2px rgba(0,0,0,0.7), -1px 1px 2px rgba(0,0,0,0.7);">
+                        ESTAMOS AQUI PARA RESPONDER TODAS AS SUAS DÚVIDAS SOBRE NOSSOS CAFÉS E PLANOS DE ASSINATURA.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato Section -->
+    <section class="py-5">
+        <div class="container">
+            <!-- Alertas -->
+            <div th:if="${sucesso}" class="alert alert-success alert-dismissible fade show" role="alert">
+                <span th:text="${sucesso}"></span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            
+            <div th:if="${erro}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                <span th:text="${erro}"></span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+
+            <div class="row">
+                <!-- Informações de Contato -->
+                <div class="col-lg-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3 class="card-title mb-4">Informações de Contato</h3>
+                            
+                            <div class="d-flex align-items-start mb-4">
+                                <div class="me-3">
+                                    <i class="fas fa-phone fa-2x text-primary"></i>
+                                </div>
+                                <div>
+                                    <h5>Telefone</h5>
+                                    <p class="mb-0">(83) 9999-999999</p>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex align-items-start mb-4">
+                                <div class="me-3">
+                                    <i class="fab fa-whatsapp fa-2x text-success"></i>
+                                </div>
+                                <div>
+                                    <h5>WhatsApp</h5>
+                                    <p class="mb-0">(83) 98235-8537</p>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex align-items-start mb-4">
+                                <div class="me-3">
+                                    <i class="fab fa-instagram fa-2x text-danger"></i>
+                                </div>
+                                <div>
+                                    <h5>Instagram</h5>
+                                    <p class="mb-0">@Cafeinaclub</p>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex align-items-start">
+                                <div class="me-3">
+                                    <i class="fas fa-envelope fa-2x text-warning"></i>
+                                </div>
+                                <div>
+                                    <h5>E-mail</h5>
+                                    <p class="mb-0">contato@cafeinaclub.com</p>
+                                </div>
+                            </div>
+
+                            <!-- Mapa -->
+                            <div class="mt-4">
+                                <h5 class="mb-3">Onde Estamos</h5>
+                                <div class="bg-light rounded p-3 text-center">
+                                    <i class="fas fa-map-marker-alt fa-2x text-danger mb-2"></i>
+                                    <p class="mb-1">Rua do Café, 123</p>
+                                    <p class="mb-1">Centro - João Pessoa/PB</p>
+                                    <p class="mb-0">CEP: 58000-000</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Formulário de Contato -->
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3 class="card-title mb-4">Envie uma Mensagem</h3>
+                            
+                            <form th:action="@{/contato/enviar}" method="post" th:object="${mensagemContato}" id="contatoForm">
+                                <!-- Nome -->
+                                <div class="mb-3">
+                                    <label for="nome" class="form-label">Nome *</label>
+                                    <input type="text" class="form-control" id="nome" th:field="*{nome}"
+                                           required minlength="2" maxlength="100"
+                                           placeholder="Seu nome completo">
+                                    <div class="invalid-feedback">Por favor, digite seu nome (2-100 caracteres).</div>
+                                </div>
+                                
+                                <!-- Email -->
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">E-mail *</label>
+                                    <input type="email" class="form-control" id="email" th:field="*{email}"
+                                           required placeholder="seu@email.com">
+                                    <div class="invalid-feedback">Digite um e-mail válido.</div>
+                                </div>
+                                
+                                <!-- Assunto -->
+                                <div class="mb-3">
+                                    <label for="assunto" class="form-label">Assunto *</label>
+                                    <select class="form-select" id="assunto" th:field="*{assunto}" required>
+                                        <option value="">Selecione um assunto...</option>
+                                        <option value="Dúvida sobre produtos">Dúvida sobre produtos</option>
+                                        <option value="Informações sobre assinatura">Informações sobre assinatura</option>
+                                        <option value="Problema com pedido">Problema com pedido</option>
+                                        <option value="Sugestão">Sugestão</option>
+                                        <option value="Parceria">Parceria</option>
+                                        <option value="Outro">Outro</option>
+                                    </select>
+                                    <div class="invalid-feedback">Por favor, selecione um assunto.</div>
+                                </div>
+                                
+                                <!-- Mensagem -->
+                                <div class="mb-3">
+                                    <label for="mensagem" class="form-label">Mensagem *</label>
+                                    <textarea class="form-control" id="mensagem" th:field="*{mensagem}"
+                                              rows="5" required minlength="10" maxlength="1000"
+                                              placeholder="Digite sua mensagem..."></textarea>
+                                    <div class="invalid-feedback">A mensagem deve ter entre 10 e 1000 caracteres.</div>
+                                    <div class="form-text"><span id="contador">0</span>/1000 caracteres</div>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary w-100 py-2">
+                                    <i class="fas fa-paper-plane me-2"></i>Enviar Mensagem
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h3><i class="fas fa-coffee me-2"></i>CAFEÍNA CLUB</h3>
+                    <p class="mt-3">Leve a experiência do café especial para sua casa todos os meses.</p>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h4>Contato</h4>
+                    <p class="footer-contact">
+                        <i class="fas fa-phone me-2"></i> (83) 9999-999999<br>
+                        <i class="fab fa-instagram me-2"></i> @Cafeinaclub<br>
+                        <i class="fab fa-whatsapp me-2"></i> (83) 98235-8537
+                    </p>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h4>Redes Sociais</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center">
+                <p>&copy; 2024 Caféina Club. Todos os direitos reservados.</p>
+                <div class="footer-links">
+                    <a href="#">Política de Privacidade</a>
+                    <a href="#">Termos de Serviço</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script th:src="@{/js/validation.js}"></script>
+    
+    <script>
+        // Contador de caracteres
+        document.addEventListener('DOMContentLoaded', function() {
+            const mensagemTextarea = document.getElementById('mensagem');
+            const contador = document.getElementById('contador');
+            
+            mensagemTextarea.addEventListener('input', function() {
+                contador.textContent = this.value.length;
+            });
+            
+            // Validação em tempo real
+            const form = document.getElementById('contatoForm');
+            const inputs = form.querySelectorAll('input, select, textarea');
+            
+            inputs.forEach(input => {
+                input.addEventListener('blur', function() {
+                    this.classList.toggle('is-invalid', !this.checkValidity());
+                });
+                
+                input.addEventListener('input', function() {
+                    if (this.checkValidity()) {
+                        this.classList.remove('is-invalid');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
